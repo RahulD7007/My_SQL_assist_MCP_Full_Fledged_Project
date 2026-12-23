@@ -1,4 +1,3 @@
-
 """
 Configuration settings for the AI SQL Assistant.
 
@@ -42,16 +41,14 @@ class Settings(BaseSettings):
             raise ValueError("SQL_MAX_ROWS must be greater than zero.")
 
         if self.sql_timeout_seconds < 1:
-            raise ValueError(
-                "SQL_TIMEOUT_SECONDS must be greater than zero."
-            )
+            raise ValueError("SQL_TIMEOUT_SECONDS must be greater than zero.")
 
 
 @lru_cache
 def get_settings() -> Settings:
     """Return cached application settings."""
 
-    settings = Settings()
+    settings = Settings()  # pyright: ignore[reportCallIssue]
     settings.validate_limits()
 
     return settings
